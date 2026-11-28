@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthday Countdown</title>
+<style>
+  :root { --bg: #f4f4f6; --fg: #111; --card: #fff; --muted: #666; --accent: #c41a1a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111; --fg: #f2f2f2; --card: #1d1d20; --muted: #999; --accent: #ff5a5a; } }
+  :root[data-theme="dark"] { --bg: #111; --fg: #f2f2f2; --card: #1d1d20; --muted: #999; --accent: #ff5a5a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         gap: 24px; padding: 16px; font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: var(--fg); text-align: center; }
+  h1 { margin: 0; font-size: clamp(20px, 4vw, 34px); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .box { background: var(--card); border-radius: 12px; padding: 16px 12px; min-width: 110px; box-shadow: 0 2px 8px #0002; }
+  .num { font-size: clamp(36px, 8vw, 72px); font-weight: bold; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .lbl { color: var(--muted); font-size: 14px; text-transform: uppercase; letter-spacing: 2px; }
+  p { margin: 0; color: var(--muted); }
+</style>
+</head>
+<body>
+  <h1>Until I turn 23 &middot; 17 May 2027</h1>
+  <div class="row" id="c">
+    <div class="box"><div class="num" id="d">-</div><div class="lbl">Days</div></div>
+    <div class="box"><div class="num" id="h">-</div><div class="lbl">Hours</div></div>
+    <div class="box"><div class="num" id="m">-</div><div class="lbl">Minutes</div></div>
+    <div class="box"><div class="num" id="s">-</div><div class="lbl">Seconds</div></div>
+  </div>
+  <p id="note"></p>
+<script>
+const TARGET = new Date(2027, 4, 17); // 17 May 2027, 00:00 local time
+const $ = id => document.getElementById(id);
+function tick() {
+  const ms = TARGET - new Date();
+  if (ms <= 0) {
+    $('c').innerHTML = '<h1>🎉 Happy 23rd Birthday! 🎉</h1>';
+    $('note').textContent = '';
+    return clearInterval(timer);
+  }
+  const t = Math.floor(ms / 1000);
+  $('d').textContent = Math.floor(t / 86400);
+  $('h').textContent = String(Math.floor(t / 3600) % 24).padStart(2, '0');
+  $('m').textContent = String(Math.floor(t / 60) % 60).padStart(2, '0');
+  $('s').textContent = String(t % 60).padStart(2, '0');
+  $('note').textContent = `≈ ${Math.ceil(ms / 604800000)} weeks · ${Math.ceil(ms / 86400000)} sleeps to go`;
+}
+const timer = setInterval(tick, 1000);
+tick();
+</script>
+</body>
+</html>
